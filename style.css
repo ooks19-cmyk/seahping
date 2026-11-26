@@ -619,6 +619,87 @@ body {
   z-index: 3;
 }
 
+/* 과일 숫자 맞추기 미니게임 */
+.num-game-area {
+  position: relative;
+  min-height: 280px;
+  background: linear-gradient(180deg, #fff9db 0%, #fff0f6 100%);
+  border-radius: 18px;
+  border: 2px solid var(--border-soft);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.num-fruit-board {
+  width: 100%;
+  min-height: 132px;
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 14px;
+  border: 1.5px dashed #ffc2dc;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  gap: 10px 14px;
+  padding: 14px;
+}
+
+.num-fruit-item {
+  font-size: 2.2rem;
+  line-height: 1;
+  animation: popIn 0.22s ease;
+  user-select: none;
+}
+
+.num-feedback {
+  font-size: 0.95rem;
+  color: var(--text-main);
+  min-height: 1.3em;
+}
+
+.num-choices {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.num-choice-btn {
+  padding: 12px 0;
+  border-radius: 16px;
+  border: 2px solid #ffb3d1;
+  background: #fff;
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 1.45rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s, border-color 0.15s;
+}
+
+.num-choice-btn:hover:not(:disabled) {
+  background: var(--pink-soft);
+  border-color: var(--pink-main);
+  transform: translateY(-2px);
+}
+
+.num-choice-btn.is-correct {
+  background: #d3f9d8;
+  border-color: #40c057;
+  color: #2b8a3e;
+}
+
+.num-choice-btn.is-wrong {
+  background: #ffe3e3;
+  border-color: #fa5252;
+  color: #c92a2a;
+}
+
 /* 설정 & 진화 */
 .settings-actions {
   display: flex;

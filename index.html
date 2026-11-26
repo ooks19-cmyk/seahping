@@ -141,22 +141,47 @@
     </div>
   </div>
 
-  <!-- 미니게임 모달 (하트 캐치) -->
+  <!-- 미니게임 모달 (하트 캐치 / 과일 숫자 맞추기) -->
   <div id="modal-minigame" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-card minigame-card">
       <div class="modal-header">
-        <h3>💖 하트 캐치 미니게임</h3>
+        <h3>🎮 티니핑 미니게임</h3>
         <button class="close-btn" id="btn-close-minigame">✕</button>
       </div>
-      <div class="minigame-hud">
-        <span>⏱️ 남은 시간: <strong id="mg-time">15</strong>초</span>
-        <span>✨ 점수: <strong id="mg-score">0</strong></span>
+      <div class="tabs">
+        <button class="tab-btn mg-tab-btn active" data-mg="catch">💖 하트 캐치</button>
+        <button class="tab-btn mg-tab-btn" data-mg="number">🍓 과일 숫자 맞추기</button>
       </div>
-      <div id="mg-canvas-area" class="mg-area">
-        <div id="mg-player" class="mg-player">🧺</div>
-        <div id="mg-start-overlay" class="mg-start-overlay">
-          <p>하늘에서 떨어지는 하트와 별사탕을 받아주세요!<br />(마우스/터치 드래그 또는 ← → 키)</p>
-          <button id="btn-start-mg" class="primary-btn">게임 시작!</button>
+
+      <!-- 하트 캐치 패널 -->
+      <div id="mg-panel-catch">
+        <div class="minigame-hud">
+          <span>⏱️ 남은 시간: <strong id="mg-time">15</strong>초</span>
+          <span>✨ 점수: <strong id="mg-score">0</strong></span>
+        </div>
+        <div id="mg-canvas-area" class="mg-area">
+          <div id="mg-player" class="mg-player">🧺</div>
+          <div id="mg-start-overlay" class="mg-start-overlay">
+            <p>하늘에서 떨어지는 하트와 별사탕을 받아주세요!<br />(마우스/터치 드래그 또는 ← → 키)</p>
+            <button id="btn-start-mg" class="primary-btn">게임 시작!</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 과일 숫자 맞추기 패널 -->
+      <div id="mg-panel-number" class="hidden">
+        <div class="minigame-hud">
+          <span>🍓 문제: <strong id="num-round">1</strong> / 5</span>
+          <span>⭕ 맞춘 개수: <strong id="num-score">0</strong></span>
+        </div>
+        <div id="num-game-area" class="num-game-area">
+          <div id="num-start-overlay" class="mg-start-overlay">
+            <p>화면에 나온 과일이 모두 몇 개인지 세어보고<br />아래 3개 숫자 보기 중 정답을 골라주세요! (5~9개)</p>
+            <button id="btn-start-num" class="primary-btn">숫자게임 시작!</button>
+          </div>
+          <div id="num-fruit-board" class="num-fruit-board"></div>
+          <div id="num-feedback" class="num-feedback">과일을 세어보세요!</div>
+          <div id="num-choices" class="num-choices"></div>
         </div>
       </div>
     </div>

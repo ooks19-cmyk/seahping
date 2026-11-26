@@ -380,9 +380,9 @@
     openModal('modal-shop');
   });
 
-  document.querySelectorAll('.tab-btn').forEach((btn) => {
+  document.querySelectorAll('#modal-shop .tab-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      document.querySelectorAll('#modal-shop .tab-btn').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       currentShopTab = btn.dataset.tab;
       renderShopList();
@@ -525,6 +525,43 @@
   const mgStartOverlay = document.getElementById('mg-start-overlay');
   const mgTime = document.getElementById('mg-time');
   const mgScore = document.getElementById('mg-score');
+  const mgPanelCatch = document.getElementById('mg-panel-catch');
+  const mgPanelNumber = document.getElementById('mg-panel-number');
+
+  // 과일 숫자 맞추기 미니게임 상태
+  const NUM_FRUITS = ['🍓', '🍎', '🍊', '🍇', '🍑', '🍒', '🍍', '🥝'];
+  const NUM_TOTAL_ROUNDS = 5;
+  const numGame = {
+    running: false,
+    round: 1,
+    score: 0,
+    answer: 5,
+    locked: false,
+    nextTimer: null,
+  };
+  const numStartOverlay = document.getElementById('num-start-overlay');
+  const numRoundEl = document.getElementById('num-round');
+  const numScoreEl = document.getElementById('num-score');
+  const numFruitBoard = document.getElementById('num-fruit-board');
+  const numFeedback = document.getElementById('num-feedback');
+  const numChoices = document.getElementById('num-choices');
+
+  function switchMinigameTab(tab) {
+    stopMiniGame(false);
+    clearTimeout(numGame.nextTimer);
+    numGame.running = false;
+    document.querySelectorAll('.mg-tab-btn').forEach((b) => {
+      b.classList.toggle('active', b.dataset.mg === tab);
+    });
+    mgPanelCatch.classList.toggle('hidden', tab !== 'catch');
+    mgPanelNumber.classList.toggle('hidden', tab !== 'number');
+    mgStartOverlay.classList.remove('hidden');
+    numStartOverlay.classList.remove('hidden');
+  }
+
+  document.querySelectorAll('.mg-tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => switchMinigameTab(btn.dataset.mg));
+  });
 
   document.getElementById('act-play').addEventListener('click', () => {
     if (state.isSleeping) {
@@ -536,15 +573,20 @@
       showSpeech('에너지가 부족해요! 조금 재워주세요 🌙');
       return;
     }
-    mgStartOverlay.classList.remove('hidden');
+    switchMinigameTab('catch');
     mgTime.textContent = '15';
     mgScore.textContent = '0';
+    numRoundEl.textContent = '1';
+    numScoreEl.textContent = '0';
     openModal('modal-minigame');
   });
 
   document.getElementById('btn-start-mg').addEventListener('click', startMiniGame);
+  document.getElementById('btn-start-num').addEventListener('click', startNumberGame);
   document.getElementById('btn-close-minigame').addEventListener('click', () => {
     stopMiniGame(false);
+    clearTimeout(numGame.nextTimer);
+    numGame.running = false;
     closeModal('modal-minigame');
   });
 
@@ -639,6 +681,100 @@
       render();
       saveState();
     }
+  }
+
+  // 과일 숫자 맞추기 미니게임 로직 (5~9개, 보기 3개)
+  function startNumberGame() {
+    clearTimeout(numGame.nextTimer);
+    numGame.running = true;
+    numGame.round = 1;
+    numGame.score = 0;
+    numGame.locked = false;
+    numStartOverlay.classList.add('hidden');
+    renderNumberRound();
+  }
+
+  function renderNumberRound() {
+    numGame.locked = false;
+    numRoundEl.textContent = String(numGame.round);
+    numScoreEl.textContent = String(numGame.score);
+
+    const count = 5 + Math.floor(Math.random() * 5); // 5 ~ 9
+    numGame.answer = count;
+    const fruit = NUM_FRUITS[Math.floor(Math.random() * NUM_FRUITS.length)];
+
+    numFruitBoard.innerHTML = '';
+    for (let i = 0; i < count; i += 1) {
+      const span = document.createElement('span');
+      span.className = 'num-fruit-item';
+      span.textContent = fruit;
+      numFruitBoard.appendChild(span);
+    }
+
+    // 5~9 범위에서 정답 포함 서로 다른 3개 보기 생성 후 섞기
+    const pool = [5, 6, 7, 8, 9].filter((n) => n !== count);
+    pool.sort(() => Math.random() - 0.5);
+    const choices = [count, pool[0], pool[1]].sort(() => Math.random() - 0.5);
+
+    numFeedback.textContent = `${fruit} 이(가) 모두 몇 개일까요?`;
+    numChoices.innerHTML = '';
+    choices.forEach((num) => {
+      const btn = document.createElement('button');
+      btn.className = 'num-choice-btn';
+      btn.textContent = String(num);
+      btn.addEventListener('click', () => handleNumberChoice(num, btn));
+      numChoices.appendChild(btn);
+    });
+  }
+
+  function handleNumberChoice(selected, clickedBtn) {
+    if (!numGame.running || numGame.locked) return;
+    numGame.locked = true;
+
+    const buttons = numChoices.querySelectorAll('button');
+    buttons.forEach((b) => {
+      b.disabled = true;
+      if (Number(b.textContent) === numGame.answer) {
+        b.classList.add('is-correct');
+      }
+    });
+
+    if (selected === numGame.answer) {
+      numGame.score += 1;
+      numScoreEl.textContent = String(numGame.score);
+      SFX.coin();
+      numFeedback.textContent = '정답이에요! 똑똑해츄~ 🎉';
+    } else {
+      clickedBtn.classList.add('is-wrong');
+      SFX.error();
+      numFeedback.textContent = `아쉬워요! 정답은 ${numGame.answer}개예요!`;
+    }
+
+    numGame.nextTimer = setTimeout(() => {
+      if (!numGame.running) return;
+      if (numGame.round < NUM_TOTAL_ROUNDS) {
+        numGame.round += 1;
+        renderNumberRound();
+      } else {
+        finishNumberGame();
+      }
+    }, 850);
+  }
+
+  function finishNumberGame() {
+    numGame.running = false;
+    const earnedCoins = 5 + numGame.score * 4;
+    state.coins += earnedCoins;
+    state.stats.happy = clamp(state.stats.happy + 20);
+    state.stats.energy = clamp(state.stats.energy - 10);
+    addExp(15);
+    SFX.happy();
+    closeModal('modal-minigame');
+    spawnFX('🍓');
+    triggerHappyJump();
+    showSpeech(`숫자게임 ${numGame.score}/5 정답! 💎${earnedCoins}코인 획득! ✨`);
+    render();
+    saveState();
   }
 
   // 미니게임 조작 (마우스/터치/키보드)
