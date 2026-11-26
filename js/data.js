@@ -1,0 +1,153 @@
+// 티니핑 캐릭터, 간식, 방 테마 데이터 및 이미지/SVG 플레이스홀더 렌더러
+
+window.TEENIPING_DATA = {
+  stages: [
+    { stage: 1, label: '1단계 · 아기핑', minLevel: 1 },
+    { stage: 2, label: '2단계 · 꼬마핑', minLevel: 4 },
+    { stage: 3, label: '3단계 · 로열핑', minLevel: 8 },
+  ],
+
+  pets: {
+    hachu: {
+      id: 'hachu',
+      name: '하츄핑',
+      title: '사랑의 티니핑',
+      unlockCost: 0,
+      colors: { body: '#ffb3d1', hair: '#ff5c9d', cheek: '#ff85b3', accent: '#ffe066' },
+      motif: '💖',
+      quotes: [
+        '츄~ 오늘도 하트 가득한 하루야!',
+        '쓰다듬어 주니까 기분이 너무 좋아츄!',
+        '맛있는 딸기 케이크 먹고 싶다츄~',
+      ],
+    },
+    bangle: {
+      id: 'bangle',
+      name: '방글핑',
+      title: '웃음의 티니핑',
+      unlockCost: 120,
+      colors: { body: '#ffe3a3', hair: '#ff9f43', cheek: '#ff7675', accent: '#74b9ff' },
+      motif: '😊',
+      quotes: [
+        '방글방글~ 웃으면 복이 온다구!',
+        '같이 미니게임 한 판 할래?',
+        '방이 반짝반짝해서 기분 최고야!',
+      ],
+    },
+    believe: {
+      id: 'believe',
+      name: '믿어핑',
+      title: '믿음의 티니핑',
+      unlockCost: 150,
+      colors: { body: '#b8e8ff', hair: '#4dabf7', cheek: '#ffa8a8', accent: '#ffd43b' },
+      motif: '🌟',
+      quotes: [
+        '난 너를 언제나 믿어!',
+        '오늘도 씩씩하게 성장해보자!',
+        '포기하지 않으면 로열핑이 될 수 있어!',
+      ],
+    },
+    chacha: {
+      id: 'chacha',
+      name: '차차핑',
+      title: '희망의 티니핑',
+      unlockCost: 180,
+      colors: { body: '#c3fae8', hair: '#20c997', cheek: '#ff922b', accent: '#fcc419' },
+      motif: '🍀',
+      quotes: [
+        '차차~ 좋은 일이 생길 거야!',
+        '깨끗하게 씻으니까 상쾌해!',
+        '네잎클로버처럼 행운을 줄게!',
+      ],
+    },
+    lala: {
+      id: 'lala',
+      name: '라라핑',
+      title: '노래의 티니핑',
+      unlockCost: 220,
+      colors: { body: '#e5dbff', hair: '#9775fa', cheek: '#ff8787', accent: '#f783ac' },
+      motif: '🎵',
+      quotes: [
+        '라라라~ 신나는 노래를 불러볼까?',
+        '춤추고 노는 시간이 제일 좋아!',
+        '반짝이는 무대 위 주인공은 바로 나!',
+      ],
+    },
+  },
+
+  snacks: [
+    { id: 'milk', name: '따뜻한 딸기우유', emoji: '🥛', hunger: 20, happy: 5, exp: 10, price: 0, free: true },
+    { id: 'macaron', name: '하트 마카롱', emoji: '🧁', hunger: 30, happy: 18, exp: 20, price: 25, free: false },
+    { id: 'cake', name: '로열 딸기케이크', emoji: '🍰', hunger: 50, happy: 30, exp: 35, price: 45, free: false },
+    { id: 'candy', name: '반짝 별사탕', emoji: '🍬', hunger: 12, happy: 35, exp: 25, price: 30, free: false },
+  ],
+
+  themes: [
+    { id: 'theme-pastel', name: '파스텔 핑크룸', emoji: '🎀', price: 0 },
+    { id: 'theme-garden', name: '초록빛 요정 정원', emoji: '🌿', price: 80 },
+    { id: 'theme-starry', name: '별빛 밤하늘 방', emoji: '🌌', price: 120 },
+    { id: 'theme-royal', name: '황금빛 로열 캐슬', emoji: '🏰', price: 180 },
+  ],
+
+  // 커스텀 PNG가 없을 때 보여줄 귀여운 SVG 플레이스홀더 생성
+  createPlaceholderSVG(petId, stage) {
+    const pet = this.pets[petId] || this.pets.hachu;
+    const c = pet.colors;
+    const hasBow = stage >= 2;
+    const hasCrown = stage >= 3;
+
+    return `
+      <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-label="${pet.name}">
+        <!-- 날개 (2단계 이상) -->
+        ${hasBow ? `
+          <ellipse cx="32" cy="96" rx="18" ry="11" fill="#ffffff" opacity="0.82" transform="rotate(-20 32 96)"/>
+          <ellipse cx="128" cy="96" rx="18" ry="11" fill="#ffffff" opacity="0.82" transform="rotate(20 128 96)"/>
+        ` : ''}
+        <!-- 귀/트윈테일 -->
+        <circle cx="38" cy="56" r="20" fill="${c.hair}" />
+        <circle cx="122" cy="56" r="20" fill="${c.hair}" />
+        <!-- 몸통 -->
+        <ellipse cx="80" cy="118" rx="30" ry="26" fill="${c.body}" />
+        <ellipse cx="80" cy="120" rx="16" ry="14" fill="#ffffff" opacity="0.55" />
+        <!-- 얼굴 -->
+        <circle cx="80" cy="74" r="42" fill="${c.body}" />
+        <!-- 앞머리 -->
+        <path d="M40 66 Q60 36 80 54 Q100 36 120 66 Q104 42 80 42 Q56 42 40 66 Z" fill="${c.hair}" />
+        <!-- 눈 -->
+        <ellipse cx="64" cy="76" rx="7" ry="9" fill="#3a2335" />
+        <ellipse cx="96" cy="76" rx="7" ry="9" fill="#3a2335" />
+        <circle cx="62" cy="73" r="2.6" fill="#ffffff" />
+        <circle cx="94" cy="73" r="2.6" fill="#ffffff" />
+        <!-- 볼터치 -->
+        <ellipse cx="52" cy="88" rx="7" ry="4" fill="${c.cheek}" opacity="0.65" />
+        <ellipse cx="108" cy="88" rx="7" ry="4" fill="${c.cheek}" opacity="0.65" />
+        <!-- 입 -->
+        <path d="M73 88 Q80 95 87 88" stroke="#3a2335" stroke-width="3" fill="none" stroke-linecap="round" />
+        <!-- 2단계 리본 -->
+        ${hasBow ? `
+          <polygon points="80,104 68,97 68,111" fill="${c.hair}" />
+          <polygon points="80,104 92,97 92,111" fill="${c.hair}" />
+          <circle cx="80" cy="104" r="4" fill="${c.accent}" />
+        ` : ''}
+        <!-- 3단계 로열 왕관 -->
+        ${hasCrown ? `
+          <polygon points="60,36 67,16 80,28 93,16 100,36" fill="${c.accent}" stroke="#f59f00" stroke-width="2"/>
+          <circle cx="80" cy="24" r="3" fill="#ff5c9d" />
+        ` : ''}
+      </svg>
+    `;
+  },
+
+  // 커스텀 이미지(assets/images/<id>_<stage>.png) 우선 로드, 실패 시 SVG 플레이스홀더
+  renderPetVisual(container, petId, stage) {
+    const imgPath = `assets/images/${petId}_${stage}.png`;
+    container.innerHTML = '';
+    const img = document.createElement('img');
+    img.src = imgPath;
+    img.alt = (this.pets[petId] && this.pets[petId].name) || '티니핑';
+    img.onerror = () => {
+      container.innerHTML = this.createPlaceholderSVG(petId, stage);
+    };
+    container.appendChild(img);
+  },
+};
