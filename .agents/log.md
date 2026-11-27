@@ -112,3 +112,13 @@
 - **변경 파일**: `assets/images/chacha_1.png`, `assets/images/chacha_2.png`, `assets/images/chacha_3.png`, `assets/images/lala_1.png`, `assets/images/lala_2.png`, `assets/images/lala_3.png`, `.agents/progress.md`
 - **검증 결과**: `read_file`로 6개 PNG 모두 잘림·비율 왜곡·배경 잔여물 없이 정상 생성됨 확인
 - **최종 상태**: 완료
+
+## 2026-11-27 21:47
+- **요청 요약**: 하츄핑 이미지를 아이콘으로 활용한 PWA 설정
+- **수행 내용**:
+  - `assets/images/hachu_3.png` 기반으로 파스텔 그라데이션 배경의 PWA 아이콘 3종(`icon-192.png`, `icon-512.png`, `apple-touch-icon.png`) 생성
+  - `manifest.webmanifest` 및 오프라인 프리캐시 서비스 워커(`sw.js`) 작성
+  - `index.html`에 PWA 메타태그(`theme-color`, `apple-mobile-web-app-*`, `manifest`, 아이콘) 및 서비스 워커 등록 추가
+- **변경 파일**: `manifest.webmanifest`, `sw.js`, `index.html`, `assets/icons/icon-192.png`, `assets/icons/icon-512.png`, `assets/icons/apple-touch-icon.png`, `.agents/progress.md`
+- **검증 결과**: `node -c sw.js` 문법 검사 및 `manifest.webmanifest` JSON 파싱 검사 통과, `icon-192.png` 이미지 확인
+- **최종 상태**: 완료

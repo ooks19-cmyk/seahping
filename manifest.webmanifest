@@ -1,0 +1,26 @@
+{
+  "name": "반짝반짝 티니핑 키우기",
+  "short_name": "티니핑 키우기",
+  "description": "귀여운 티니핑을 돌보고 3단계 로열핑으로 성장시키는 웹 다마고치 육성 게임",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffe4f2",
+  "theme_color": "#ff6fa5",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

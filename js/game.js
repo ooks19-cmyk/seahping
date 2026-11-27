@@ -527,6 +527,7 @@
   const mgScore = document.getElementById('mg-score');
   const mgPanelCatch = document.getElementById('mg-panel-catch');
   const mgPanelNumber = document.getElementById('mg-panel-number');
+  const mgPanelHangul = document.getElementById('mg-panel-hangul');
 
   // 과일 숫자 맞추기 미니게임 상태
   const NUM_FRUITS = ['🍓', '🍎', '🍊', '🍇', '🍑', '🍒', '🍍', '🥝'];
@@ -546,17 +547,63 @@
   const numFeedback = document.getElementById('num-feedback');
   const numChoices = document.getElementById('num-choices');
 
+  // 한글 맞추기 미니게임 상태
+  const HANGUL_WORDS = [
+    { emoji: '🍎', word: '사과' },
+    { emoji: '🍌', word: '바나나' },
+    { emoji: '🍓', word: '딸기' },
+    { emoji: '🍉', word: '수박' },
+    { emoji: '🍇', word: '포도' },
+    { emoji: '🐶', word: '강아지' },
+    { emoji: '🐱', word: '고양이' },
+    { emoji: '🐰', word: '토끼' },
+    { emoji: '🦁', word: '사자' },
+    { emoji: '🐘', word: '코끼리' },
+    { emoji: '🚗', word: '자동차' },
+    { emoji: '✈️', word: '비행기' },
+    { emoji: '🚂', word: '기차' },
+    { emoji: '☀️', word: '해' },
+    { emoji: '🌙', word: '달' },
+    { emoji: '⭐', word: '별' },
+    { emoji: '🌸', word: '꽃' },
+    { emoji: '🌳', word: '나무' },
+    { emoji: '☂️', word: '우산' },
+    { emoji: '🍰', word: '케이크' },
+    { emoji: '🍦', word: '아이스크림' },
+    { emoji: '🦋', word: '나비' },
+  ];
+  const HAN_TOTAL_ROUNDS = 5;
+  const hanGame = {
+    running: false,
+    round: 1,
+    score: 0,
+    answer: '',
+    locked: false,
+    deck: [],
+    nextTimer: null,
+  };
+  const hanStartOverlay = document.getElementById('han-start-overlay');
+  const hanRoundEl = document.getElementById('han-round');
+  const hanScoreEl = document.getElementById('han-score');
+  const hanEmojiBoard = document.getElementById('han-emoji-board');
+  const hanFeedback = document.getElementById('han-feedback');
+  const hanChoices = document.getElementById('han-choices');
+
   function switchMinigameTab(tab) {
     stopMiniGame(false);
     clearTimeout(numGame.nextTimer);
+    clearTimeout(hanGame.nextTimer);
     numGame.running = false;
+    hanGame.running = false;
     document.querySelectorAll('.mg-tab-btn').forEach((b) => {
       b.classList.toggle('active', b.dataset.mg === tab);
     });
     mgPanelCatch.classList.toggle('hidden', tab !== 'catch');
     mgPanelNumber.classList.toggle('hidden', tab !== 'number');
+    mgPanelHangul.classList.toggle('hidden', tab !== 'hangul');
     mgStartOverlay.classList.remove('hidden');
     numStartOverlay.classList.remove('hidden');
+    hanStartOverlay.classList.remove('hidden');
   }
 
   document.querySelectorAll('.mg-tab-btn').forEach((btn) => {
@@ -578,15 +625,20 @@
     mgScore.textContent = '0';
     numRoundEl.textContent = '1';
     numScoreEl.textContent = '0';
+    hanRoundEl.textContent = '1';
+    hanScoreEl.textContent = '0';
     openModal('modal-minigame');
   });
 
   document.getElementById('btn-start-mg').addEventListener('click', startMiniGame);
   document.getElementById('btn-start-num').addEventListener('click', startNumberGame);
+  document.getElementById('btn-start-han').addEventListener('click', startHangulGame);
   document.getElementById('btn-close-minigame').addEventListener('click', () => {
     stopMiniGame(false);
     clearTimeout(numGame.nextTimer);
+    clearTimeout(hanGame.nextTimer);
     numGame.running = false;
+    hanGame.running = false;
     closeModal('modal-minigame');
   });
 
@@ -773,6 +825,100 @@
     spawnFX('🍓');
     triggerHappyJump();
     showSpeech(`숫자게임 ${numGame.score}/5 정답! 💎${earnedCoins}코인 획득! ✨`);
+    render();
+    saveState();
+  }
+
+  // 한글 맞추기 미니게임 로직 (이모티콘 + 한글 카드 3개)
+  function startHangulGame() {
+    clearTimeout(hanGame.nextTimer);
+    hanGame.running = true;
+    hanGame.round = 1;
+    hanGame.score = 0;
+    hanGame.locked = false;
+    hanGame.deck = [...HANGUL_WORDS].sort(() => Math.random() - 0.5).slice(0, HAN_TOTAL_ROUNDS);
+    hanStartOverlay.classList.add('hidden');
+    renderHangulRound();
+  }
+
+  function renderHangulRound() {
+    hanGame.locked = false;
+    hanRoundEl.textContent = String(hanGame.round);
+    hanScoreEl.textContent = String(hanGame.score);
+
+    const target = hanGame.deck[hanGame.round - 1];
+    hanGame.answer = target.word;
+
+    hanEmojiBoard.innerHTML = '';
+    const span = document.createElement('span');
+    span.className = 'han-emoji-display';
+    span.textContent = target.emoji;
+    hanEmojiBoard.appendChild(span);
+
+    const distractors = HANGUL_WORDS
+      .filter((item) => item.word !== target.word)
+      .sort(() => Math.random() - 0.5)
+      .slice(0, 2)
+      .map((item) => item.word);
+    const choices = [target.word, ...distractors].sort(() => Math.random() - 0.5);
+
+    hanFeedback.textContent = '이 그림은 무엇일까요?';
+    hanChoices.innerHTML = '';
+    choices.forEach((word) => {
+      const btn = document.createElement('button');
+      btn.className = 'num-choice-btn han-choice-btn';
+      btn.textContent = word;
+      btn.addEventListener('click', () => handleHangulChoice(word, btn));
+      hanChoices.appendChild(btn);
+    });
+  }
+
+  function handleHangulChoice(selected, clickedBtn) {
+    if (!hanGame.running || hanGame.locked) return;
+    hanGame.locked = true;
+
+    const buttons = hanChoices.querySelectorAll('button');
+    buttons.forEach((b) => {
+      b.disabled = true;
+      if (b.textContent === hanGame.answer) {
+        b.classList.add('is-correct');
+      }
+    });
+
+    if (selected === hanGame.answer) {
+      hanGame.score += 1;
+      hanScoreEl.textContent = String(hanGame.score);
+      SFX.coin();
+      hanFeedback.textContent = `정답이에요! '${hanGame.answer}' 참 잘했어요! 🎉`;
+    } else {
+      clickedBtn.classList.add('is-wrong');
+      SFX.error();
+      hanFeedback.textContent = `아쉬워요! 정답은 '${hanGame.answer}'예요!`;
+    }
+
+    hanGame.nextTimer = setTimeout(() => {
+      if (!hanGame.running) return;
+      if (hanGame.round < HAN_TOTAL_ROUNDS) {
+        hanGame.round += 1;
+        renderHangulRound();
+      } else {
+        finishHangulGame();
+      }
+    }, 850);
+  }
+
+  function finishHangulGame() {
+    hanGame.running = false;
+    const earnedCoins = 5 + hanGame.score * 4;
+    state.coins += earnedCoins;
+    state.stats.happy = clamp(state.stats.happy + 20);
+    state.stats.energy = clamp(state.stats.energy - 10);
+    addExp(15);
+    SFX.happy();
+    closeModal('modal-minigame');
+    spawnFX('🔤');
+    triggerHappyJump();
+    showSpeech(`한글게임 ${hanGame.score}/5 정답! 💎${earnedCoins}코인 획득! ✨`);
     render();
     saveState();
   }
