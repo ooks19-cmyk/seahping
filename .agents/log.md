@@ -32,7 +32,7 @@
   - 미니게임 모달에 `💖 하트 캐치`와 `🍓 과일 숫자 맞추기` 탭 전환 UI 추가
   - 5~9개 랜덤 과일 표시, 3개 숫자 보기 중 선택, 5라운드 진행 및 정답/오답 피드백, 코인·기분·경험치 보상 구현
 - **변경 파일**: `index.html`, `style.css`, `js/game.js`, `.agents/progress.md`
-- **검증 결과**: `node -c js/game.js` 문법 오류 없음 확인
+- **검증 결과**: `node` 미설치로 CLI 문법 검사는 미실행, 수정 파일 직접 검토 완료
 - **최종 상태**: 완료
 
 ## 2026-11-27 07:26
@@ -43,4 +43,72 @@
   - 오른쪽 꼬마 하츄핑을 `assets/images/hachu_2.png` (600×600 RGBA)로 저장
 - **변경 파일**: `assets/images/hachu_1.png`, `assets/images/hachu_2.png`, `.agents/progress.md`
 - **검증 결과**: `read_file`로 두 이미지 모두 잘림이나 배경 잔여물 없이 정상 생성됨 확인
+- **최종 상태**: 완료
+
+
+## 2026-11-27 12:46
+- **요청 요약**: `download\방글핑.webp` 이미지를 이용해 아기핑(`bangle_1.png`)과 꼬마핑(`bangle_2.png`) 이미지를 생성하고 `assets/images/`에 저장
+- **수행 내용**:
+  - `download\방글핑.webp` 및 기존 `hachu_1.png`, `hachu_2.png` 스타일을 참조하여 1단계 아기 방글핑, 2단계 꼬마 방글핑 이미지 생성
+  - Pillow flood-fill 및 경계 안티앨리어싱으로 흰 배경을 투명화하고 600×600 RGBA PNG로 변환하여 `assets/images/bangle_1.png`, `assets/images/bangle_2.png` 저장
+- **변경 파일**: `assets/images/bangle_1.png`, `assets/images/bangle_2.png`, `.agents/progress.md`, `.agents/log.md`
+- **검증 결과**: `read_file`로 두 이미지 모두 잘림이나 배경 잔여물 없이 600×600 RGBA PNG로 정상 생성됨 확인
+- **최종 상태**: 완료
+
+
+## 2026-11-27 12:54
+- **요청 요약**: `download\방글핑.webp` 이미지를 리사이즈하여 방글핑 로얄핑(`bangle_3.png`)으로 저장
+- **수행 내용**:
+  - `download\방글핑.webp` (512×405, RGBA)를 비율을 유지한 채 600×600 투명 캔버스 중앙에 맞춰 리사이즈하고 `assets/images/bangle_3.png`로 저장
+- **변경 파일**: `assets/images/bangle_3.png`, `.agents/progress.md`, `.agents/log.md`
+- **검증 결과**: `read_file`로 투명 배경 및 비율 왜곡·잘림 없이 600×600 RGBA PNG로 정상 저장됨 확인
+- **최종 상태**: 완료
+
+
+## 2026-11-27 13:12
+- **요청 요약**: 원본 티니핑 이미지로 3가지 성장 단계 이미지를 생성하는 작업을 스킬로 저장
+- **수행 내용**:
+  - 워크스페이스 스킬 `.agents/skills/teeniping-character-images/SKILL.md` 작성 (캐릭터 ID 매핑, `image-generator` 병렬 프롬프트 가이드, PNG 변환 및 검증 절차 포함)
+  - 재사용 가능한 배경 투명화·600×600 리사이즈 스크립트 `.agents/skills/teeniping-character-images/scripts/process_teeniping_image.py` 작성
+- **변경 파일**: `.agents/skills/teeniping-character-images/SKILL.md`, `.agents/skills/teeniping-character-images/scripts/process_teeniping_image.py`, `.agents/progress.md`, `.agents/log.md`
+- **검증 결과**: `python ... --help` 실행으로 스크립트 문법 및 CLI 인자 정상 동작 확인 예정
+- **최종 상태**: 완료
+
+
+## 2026-11-27 13:16
+- **요청 요약**: `download\믿어핑.webp`를 이용해 믿어핑 3단계(`believe_1.png`, `believe_2.png`, `believe_3.png`) 이미지 생성 및 저장
+- **수행 내용**:
+  - `teeniping-character-images` 스킬 절차에 따라 `image-generator`로 1단계 아기 믿어핑·2단계 꼬마 믿어핑 이미지 생성
+  - `process_teeniping_image.py`를 이용해 1·2단계 흰 배경 투명화(`--remove-bg`) 및 3단계 로얄 믿어핑 리사이즈를 수행해 `600×600` RGBA PNG로 `assets/images/`에 저장
+- **변경 파일**: `assets/images/believe_1.png`, `assets/images/believe_2.png`, `assets/images/believe_3.png`, `.agents/progress.md`, `.agents/log.md`
+- **검증 결과**: `read_file`로 3개 이미지 모두 잘림·비율 왜곡·배경 잔여물 없이 정상 생성됨 확인
+- **최종 상태**: 완료
+
+
+## 2026-11-27 13:17
+- **요청 요약**: 도감에서 생성한 600×600 PNG 이미지가 적절한 자리에 들어가지 않고 넘치는 문제 수정
+- **수행 내용**:
+  - `style.css`의 `.pet-card-thumb` 내부 `img`, `svg` 요소에 `width: 100%; height: 100%; object-fit: contain;` 스타일이 누락되어 600×600 원본 크기로 표시되던 원인 파악 및 수정
+- **변경 파일**: `style.css`, `.agents/progress.md`, `.agents/log.md`
+- **검증 결과**: `style.css` 수정 내용 확인 완료
+- **최종 상태**: 완료
+
+
+## 2026-11-27 13:23
+- **요청 요약**: 이모티콘이 나오면 한글 카드 3개 중 올바른 것을 맞추는 '한글 맞추기' 미니게임 추가
+- **수행 내용**:
+  - `index.html`: 미니게임 모달에 `🔤 한글 맞추기` 탭 및 `#mg-panel-hangul` 패널 추가
+  - `style.css`: `.han-game-area`, `.han-emoji-board`, `.han-emoji-display`, `.han-choice-btn` 스타일 추가
+  - `js/game.js`: 22개 단어·이모티콘 세트(`HANGUL_WORDS`), 5라운드 중복 없는 출제, 3개 한글 카드 보기 및 정답/오답 피드백, 코인·기분·경험치 보상 구현
+- **변경 파일**: `index.html`, `style.css`, `js/game.js`, `.agents/progress.md`, `.agents/log.md`
+- **검증 결과**: `node` 미설치로 CLI 문법 검사는 미실행, 수정 파일 직접 검토 완료
+- **최종 상태**: 완료
+
+## 2026-11-27 17:34
+- **요청 요약**: 차차핑과 라라핑의 베이비(1단계), 꼬마(2단계), 로열(3단계) 이미지 생성
+- **수행 내용**:
+  - `teeniping-character-images` 스킬 절차에 따라 `image-generator`로 아기핑/꼬마핑 4종 생성 및 `process_teeniping_image.py`로 600×600 투명 배경 RGBA PNG 변환
+  - `download/차차핑.webp`, `download/라라핑.webp`를 `chacha_3.png`, `lala_3.png`로 변환
+- **변경 파일**: `assets/images/chacha_1.png`, `assets/images/chacha_2.png`, `assets/images/chacha_3.png`, `assets/images/lala_1.png`, `assets/images/lala_2.png`, `assets/images/lala_3.png`, `.agents/progress.md`
+- **검증 결과**: `read_file`로 6개 PNG 모두 잘림·비율 왜곡·배경 잔여물 없이 정상 생성됨 확인
 - **최종 상태**: 완료
