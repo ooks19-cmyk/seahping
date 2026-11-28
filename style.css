@@ -769,13 +769,18 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
-.evolve-preview {
-  width: 130px;
-  height: 130px;
-  animation: happyJump 0.8s ease infinite alternate;
+.evolve-header {
+  width: 100%;
+  margin-bottom: 0;
+}
+
+.evolve-celebration {
+  font-size: 2.6rem;
+  line-height: 1.1;
+  animation: popIn 0.25s ease;
 }
 
 @keyframes floatBob {

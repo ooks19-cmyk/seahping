@@ -264,8 +264,11 @@
   <!-- 진화 축하 모달 -->
   <div id="modal-evolve" class="modal hidden" role="dialog" aria-modal="true">
     <div class="modal-card evolve-card">
-      <h3>✨ 반짝반짝 진화 성공! ✨</h3>
-      <div id="evolve-preview" class="evolve-preview"></div>
+      <div class="modal-header evolve-header">
+        <h3>✨ 반짝반짝 진화 성공! ✨</h3>
+        <button class="close-btn" data-close="modal-evolve" aria-label="진화 팝업 닫기">✕</button>
+      </div>
+      <div class="evolve-celebration" aria-hidden="true">🎉👑✨</div>
       <p id="evolve-message"></p>
       <button class="primary-btn" data-close="modal-evolve">너무 귀여워요! 💖</button>
     </div>

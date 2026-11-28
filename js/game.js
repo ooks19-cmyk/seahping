@@ -68,7 +68,6 @@
     feedList: document.getElementById('feed-list'),
     shopList: document.getElementById('shop-list'),
     collectionList: document.getElementById('collection-list'),
-    evolvePreview: document.getElementById('evolve-preview'),
     evolveMessage: document.getElementById('evolve-message'),
   };
 
@@ -193,7 +192,6 @@
   function openEvolveModal(petId, newStage) {
     const pet = DATA.pets[petId];
     const stageInfo = DATA.stages.find((s) => s.stage === newStage);
-    DATA.renderPetVisual(el.evolvePreview, petId, newStage);
     el.evolveMessage.textContent = `${pet.name}이(가) [${stageInfo.label}] 단계로 반짝반짝 진화했어요!`;
     openModal('modal-evolve');
   }
@@ -1005,6 +1003,12 @@
   document.querySelectorAll('[data-close]').forEach((btn) => {
     btn.addEventListener('click', () => closeModal(btn.dataset.close));
   });
+  const evolveModalEl = document.getElementById('modal-evolve');
+  if (evolveModalEl) {
+    evolveModalEl.addEventListener('click', (e) => {
+      if (e.target === evolveModalEl) closeModal('modal-evolve');
+    });
+  }
 
   // 1초 주기 메인 육성 루프
   let tickCount = 0;

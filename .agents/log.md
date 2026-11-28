@@ -122,3 +122,13 @@
 - **변경 파일**: `manifest.webmanifest`, `sw.js`, `index.html`, `assets/icons/icon-192.png`, `assets/icons/icon-512.png`, `assets/icons/apple-touch-icon.png`, `.agents/progress.md`
 - **검증 결과**: `node -c sw.js` 문법 검사 및 `manifest.webmanifest` JSON 파싱 검사 통과, `icon-192.png` 이미지 확인
 - **최종 상태**: 완료
+
+## 2026-11-29 07:53
+- **요청 요약**: 진화 팝업 이미지 제거(창 크기 깨짐/닫기 불가 수정) 및 닫기 동작 테스트
+- **수행 내용**:
+  - `index.html`, `style.css`, `js/game.js`에서 `#evolve-preview` 이미지 렌더링 제거 및 상단 `✕` 버튼·배경 클릭 닫기 추가
+  - `sw.js` 캐시 버전을 `teeniping-pwa-v2`로 업데이트
+  - Node.js DOM 시뮬레이션 테스트로 Lv.3→Lv.4 진화 팝업 오픈 및 3가지 닫기 경로(`✕`, 배경 클릭, 확인 버튼) 검증
+- **변경 파일**: `index.html`, `style.css`, `js/game.js`, `sw.js`, `.agents/progress.md`
+- **검증 결과**: `node -c js/game.js sw.js` 통과, `EVOLVE_MODAL_DOM_TEST_PASSED` 통과 (Chrome 원격 디버깅 미활성화로 실브라우저 DevTools 연결은 불가)
+- **최종 상태**: 완료
