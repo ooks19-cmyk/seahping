@@ -142,3 +142,13 @@
 - **변경 파일**: `js/data.js`, `sw.js`, `assets/images/README.md`, `.agents/skills/teeniping-character-images/SKILL.md`, `assets/images/{tru,bboni,areum}_{1,2,3}.png`, `.agents/progress.md`
 - **검증 결과**: 9개 PNG 모두 `read_file`로 잘림·비율·배경 이상 없음을 확인, `node -c js/data.js sw.js` 통과
 - **최종 상태**: 완료
+
+## 2026-11-29 10:29
+- **요청 요약**: 씻기기 경험치 수정 (청결도 100% & 응아 0일 때 경험치 미지급으로 연타 방지)
+- **수행 내용**:
+  - `js/game.js`의 `#act-clean` 핸들러에 `state.stats.clean >= 100 && state.poopCount === 0` 조건 검사 추가 (경험치 미지급 + 안내 말풍선)
+  - `sw.js` 캐시 버전을 `teeniping-pwa-v4`로 업데이트
+  - Node DOM 시뮬레이션 테스트(`test_clean_exp.js`)로 청결 85%→100%(+12 EXP), 100% 재클릭(EXP 변화 없음), 청결 100%+응아 1(응아 제거 & +12 EXP) 검증
+- **변경 파일**: `js/game.js`, `sw.js`, `.agents/progress.md`
+- **검증 결과**: `node -c js/game.js sw.js` 통과, `CLEAN_EXP_GUARD_TEST_PASSED` 통과
+- **최종 상태**: 완료

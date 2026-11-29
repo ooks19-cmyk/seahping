@@ -283,6 +283,11 @@
       showSpeech('자고 있을 땐 씻길 수 없어요!');
       return;
     }
+    if (state.stats.clean >= 100 && state.poopCount === 0) {
+      SFX.pop();
+      showSpeech('이미 반짝반짝 깨끗해요! ✨');
+      return;
+    }
     SFX.happy();
     state.stats.clean = clamp(state.stats.clean + 35);
     state.stats.happy = clamp(state.stats.happy + 10);
