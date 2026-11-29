@@ -826,20 +826,25 @@
     }, 850);
   }
 
-  function finishNumberGame() {
-    numGame.running = false;
-    const earnedCoins = 5 + numGame.score * 4;
+  function rewardQuizMinigame(label, score, totalRounds, fxEmoji) {
+    const earnedCoins = 5 + score * 4;
+    const earnedExp = 20 + score * 10;
     state.coins += earnedCoins;
     state.stats.happy = clamp(state.stats.happy + 20);
     state.stats.energy = clamp(state.stats.energy - 10);
-    addExp(15);
-    SFX.happy();
     closeModal('modal-minigame');
-    spawnFX('🍓');
+    addExp(earnedExp);
+    SFX.happy();
+    spawnFX(fxEmoji);
     triggerHappyJump();
-    showSpeech(`숫자게임 ${numGame.score}/5 정답! 💎${earnedCoins}코인 획득! ✨`);
+    showSpeech(`${label} ${score}/${totalRounds} 정답! 💎${earnedCoins}코인 · EXP +${earnedExp}! ✨`);
     render();
     saveState();
+  }
+
+  function finishNumberGame() {
+    numGame.running = false;
+    rewardQuizMinigame('숫자게임', numGame.score, NUM_TOTAL_ROUNDS, '🍓');
   }
 
   // 한글 맞추기 미니게임 로직 (이모티콘 + 한글 카드 3개)
@@ -922,18 +927,7 @@
 
   function finishHangulGame() {
     hanGame.running = false;
-    const earnedCoins = 5 + hanGame.score * 4;
-    state.coins += earnedCoins;
-    state.stats.happy = clamp(state.stats.happy + 20);
-    state.stats.energy = clamp(state.stats.energy - 10);
-    addExp(15);
-    SFX.happy();
-    closeModal('modal-minigame');
-    spawnFX('🔤');
-    triggerHappyJump();
-    showSpeech(`한글게임 ${hanGame.score}/5 정답! 💎${earnedCoins}코인 획득! ✨`);
-    render();
-    saveState();
+    rewardQuizMinigame('한글게임', hanGame.score, HAN_TOTAL_ROUNDS, '🔤');
   }
 
   // 미니게임 조작 (마우스/터치/키보드)

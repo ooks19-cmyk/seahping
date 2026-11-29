@@ -162,3 +162,13 @@
 - **변경 파일**: `js/game.js`, `sw.js`, `.agents/progress.md`
 - **검증 결과**: `node -c js/game.js sw.js` 통과, `COLLECTION_AUTO_CLOSE_TEST_PASSED` 통과
 - **최종 상태**: 완료
+
+## 2026-11-29 10:42
+- **요청 요약**: 미니게임 중 숫자게임과 한글게임 경험치 추가/상향
+- **수행 내용**:
+  - `js/game.js`에 공통 보상 헬퍼 `rewardQuizMinigame`을 도입하여 `finishNumberGame` 및 `finishHangulGame` 완료 시 `EXP = 20 + 정답 수 × 10` (만점 5/5 기준 `70 EXP`) 지급 및 말풍선에 획득 EXP 표시
+  - `sw.js` 캐시 버전을 `teeniping-pwa-v6`로 업데이트
+  - 시뮬레이션 테스트(`test_quiz_exp.js`)로 숫자게임 5/5(`+70 EXP`) 및 한글게임 동적 정답 수 비례 EXP 지급 검증
+- **변경 파일**: `js/game.js`, `sw.js`, `.agents/progress.md`
+- **검증 결과**: `node -c js/game.js sw.js` 통과, `QUIZ_EXP_TEST_PASSED` 통과
+- **최종 상태**: 완료
