@@ -152,3 +152,13 @@
 - **변경 파일**: `js/game.js`, `sw.js`, `.agents/progress.md`
 - **검증 결과**: `node -c js/game.js sw.js` 통과, `CLEAN_EXP_GUARD_TEST_PASSED` 통과
 - **최종 상태**: 완료
+
+## 2026-11-29 10:31
+- **요청 요약**: 도감 화면에서 이미 분양완료된 티니핑 선택 시 바로 선택 후 화면 닫기로 진행
+- **수행 내용**:
+  - `js/game.js`의 `renderCollection`에서 `unlocked` 상태의 티니핑 카드 클릭 시 즉시 `activePetId` 전환, 렌더링/저장 후 `closeModal('modal-collection')`을 호출하도록 수정
+  - `sw.js` 캐시 버전을 `teeniping-pwa-v5`로 업데이트
+  - 시뮬레이션 테스트(`test_collection_close.js`)로 분양완료 티니핑 선택 시 캐릭터 전환 및 모달 자동 닫힘 검증
+- **변경 파일**: `js/game.js`, `sw.js`, `.agents/progress.md`
+- **검증 결과**: `node -c js/game.js sw.js` 통과, `COLLECTION_AUTO_CLOSE_TEST_PASSED` 통과
+- **최종 상태**: 완료

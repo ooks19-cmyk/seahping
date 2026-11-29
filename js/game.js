@@ -487,11 +487,21 @@
       `;
       DATA.renderPetVisual(card.querySelector('.pet-card-thumb'), pet.id, unlocked ? stage : 1);
 
-      card.querySelector('button').addEventListener('click', () => {
-        if (unlocked) {
-          state.activePetId = pet.id;
-          SFX.pop();
-        } else {
+      const selectUnlockedPet = () => {
+        state.activePetId = pet.id;
+        SFX.pop();
+        lastRenderedVisualKey = '';
+        render();
+        saveState();
+        closeModal('modal-collection');
+        showSpeech(`${pet.name}, 같이 놀자! 💖`);
+      };
+
+      if (unlocked) {
+        card.style.cursor = 'pointer';
+        card.addEventListener('click', selectUnlockedPet);
+      } else {
+        card.querySelector('button').addEventListener('click', () => {
           if (state.coins < pet.unlockCost) {
             SFX.error();
             alert(`코인이 부족해요! (필요: ${pet.unlockCost}코인)`);
@@ -501,12 +511,12 @@
           state.unlockedPets.push(pet.id);
           state.activePetId = pet.id;
           SFX.evolve();
-        }
-        lastRenderedVisualKey = '';
-        render();
-        renderCollection();
-        saveState();
-      });
+          lastRenderedVisualKey = '';
+          render();
+          renderCollection();
+          saveState();
+        });
+      }
       el.collectionList.appendChild(card);
     });
   }
