@@ -73,6 +73,45 @@ window.TEENIPING_DATA = {
         '반짝이는 무대 위 주인공은 바로 나!',
       ],
     },
+    tru: {
+      id: 'tru',
+      name: '트러핑',
+      title: '장난의 티니핑',
+      unlockCost: 250,
+      colors: { body: '#b197fc', hair: '#3b1d7a', cheek: '#9775fa', accent: '#ffd43b' },
+      motif: '⚡',
+      quotes: [
+        '찌릿찌릿~ 장난칠 시간이다핑!',
+        '흥, 내가 좀 멋지긴 하지?',
+        '번개처럼 빠르게 놀아보자!',
+      ],
+    },
+    bboni: {
+      id: 'bboni',
+      name: '뽀니핑',
+      title: '반짝임의 티니핑',
+      unlockCost: 280,
+      colors: { body: '#fff3bf', hair: '#ff85b3', cheek: '#ffa8a8', accent: '#63e6be' },
+      motif: '🦄',
+      quotes: [
+        '무지개빛으로 반짝반짝 빛나자!',
+        '내 핑크·민트 헤어 어때? 멋지지!',
+        '별처럼 눈부신 하루를 선물할게!',
+      ],
+    },
+    areum: {
+      id: 'areum',
+      name: '아름핑',
+      title: '아름다움의 티니핑',
+      unlockCost: 300,
+      colors: { body: '#ffe0f0', hair: '#ff70a6', cheek: '#ff9ebb', accent: '#ffe066' },
+      motif: '💎',
+      quotes: [
+        '오늘도 우아하고 아름답게 빛나자!',
+        '하트 티아라가 반짝반짝 어울리지?',
+        '예쁜 마음씨가 제일 아름다워!',
+      ],
+    },
   },
 
   snacks: [

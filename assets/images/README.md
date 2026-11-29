@@ -11,5 +11,8 @@
 | 믿어핑 | `believe_1.png` | `believe_2.png` | `believe_3.png` |
 | 차차핑 | `chacha_1.png` | `chacha_2.png` | `chacha_3.png` |
 | 라라핑 | `lala_1.png` | `lala_2.png` | `lala_3.png` |
+| 트러핑 | `tru_1.png` | `tru_2.png` | `tru_3.png` |
+| 뽀니핑 | `bboni_1.png` | `bboni_2.png` | `bboni_3.png` |
+| 아름핑 | `areum_1.png` | `areum_2.png` | `areum_3.png` |
 
 > 파일이 없는 단계는 자동으로 내장된 파스텔 SVG 캐릭터로 표시되므로, 원하는 캐릭터나 단계만 골라서 넣으셔도 됩니다!

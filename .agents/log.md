@@ -132,3 +132,13 @@
 - **변경 파일**: `index.html`, `style.css`, `js/game.js`, `sw.js`, `.agents/progress.md`
 - **검증 결과**: `node -c js/game.js sw.js` 통과, `EVOLVE_MODAL_DOM_TEST_PASSED` 통과 (Chrome 원격 디버깅 미활성화로 실브라우저 DevTools 연결은 불가)
 - **최종 상태**: 완료
+
+## 2026-11-29 10:25
+- **요청 요약**: 트러핑·뽀니핑·아름핑 게임 추가 및 아기핑·꼬마핑·로열핑 이미지 생성
+- **수행 내용**:
+  - `teeniping-character-images` 스킬 절차에 따라 트러핑(`tru`), 뽀니핑(`bboni`), 아름핑(`areum`) 1~2단계 이미지를 `image-generator`로 생성하고, 1~3단계 총 9종을 `600×600` 투명 배경 RGBA PNG로 변환 저장
+  - `js/data.js`에 3종 캐릭터(이름, 칭호, 입양 비용, 색상, 모티프, 대사) 등록
+  - `sw.js` 프리캐시 목록 및 캐시 버전(`teeniping-pwa-v3`) 갱신, `assets/images/README.md`·`SKILL.md` 문서 업데이트
+- **변경 파일**: `js/data.js`, `sw.js`, `assets/images/README.md`, `.agents/skills/teeniping-character-images/SKILL.md`, `assets/images/{tru,bboni,areum}_{1,2,3}.png`, `.agents/progress.md`
+- **검증 결과**: 9개 PNG 모두 `read_file`로 잘림·비율·배경 이상 없음을 확인, `node -c js/data.js sw.js` 통과
+- **최종 상태**: 완료

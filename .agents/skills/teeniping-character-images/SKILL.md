@@ -21,6 +21,9 @@ description: >-
 | 믿어핑 | `believe` | `believe_1.png` | `believe_2.png` | `believe_3.png` |
 | 차차핑 | `chacha` | `chacha_1.png` | `chacha_2.png` | `chacha_3.png` |
 | 라라핑 | `lala` | `lala_1.png` | `lala_2.png` | `lala_3.png` |
+| 트러핑 | `tru` | `tru_1.png` | `tru_2.png` | `tru_3.png` |
+| 뽀니핑 | `bboni` | `bboni_1.png` | `bboni_2.png` | `bboni_3.png` |
+| 아름핑 | `areum` | `areum_1.png` | `areum_2.png` | `areum_3.png` |
 
 > 새 캐릭터가 추가된 경우 `js/data.js`의 `TEENIPING_DATA.pets` 키를 확인합니다.
 
