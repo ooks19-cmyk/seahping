@@ -24,6 +24,8 @@ description: >-
 | 트러핑 | `tru` | `tru_1.png` | `tru_2.png` | `tru_3.png` |
 | 뽀니핑 | `bboni` | `bboni_1.png` | `bboni_2.png` | `bboni_3.png` |
 | 아름핑 | `areum` | `areum_1.png` | `areum_2.png` | `areum_3.png` |
+| 이클립스핑 | `eclipse` | `eclipse_1.png` | `eclipse_2.png` | `eclipse_3.png` |
+| 사뿐핑 | `sappun` | `sappun_1.png` | `sappun_2.png` | `sappun_3.png` |
 
 > 새 캐릭터가 추가된 경우 `js/data.js`의 `TEENIPING_DATA.pets` 키를 확인합니다.
 

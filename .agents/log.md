@@ -172,3 +172,13 @@
 - **변경 파일**: `js/game.js`, `sw.js`, `.agents/progress.md`
 - **검증 결과**: `node -c js/game.js sw.js` 통과, `QUIZ_EXP_TEST_PASSED` 통과
 - **최종 상태**: 완료
+
+## 2026-11-30 16:58
+- **요청 요약**: 이클립스핑과 사뿐핑 게임 추가 및 아기핑·꼬마핑·로열핑 이미지 생성
+- **수행 내용**:
+  - `teeniping-character-images` 스킬 절차에 따라 `image-generator`로 아기/꼬마 이클립스핑·사뿐핑 4종을 생성하고, `download/이클립스핑.webp`·`download/사뿐핑.webp`와 함께 총 6종을 `600×600` 투명 배경 RGBA PNG로 변환 저장
+  - `js/data.js`에 `이클립스핑(eclipse)`, `사뿐핑(sappun)` 캐릭터 데이터 등록
+  - `sw.js` 캐시 버전(`teeniping-pwa-v7`) 및 프리캐시 목록, `assets/images/README.md`·`SKILL.md` 업데이트
+- **변경 파일**: `js/data.js`, `sw.js`, `assets/images/README.md`, `.agents/skills/teeniping-character-images/SKILL.md`, `assets/images/{eclipse,sappun}_{1,2,3}.png`, `.agents/progress.md`
+- **검증 결과**: 6개 PNG 모두 `read_file`로 확인, `node -c js/data.js sw.js` 통과
+- **최종 상태**: 완료

@@ -112,6 +112,32 @@ window.TEENIPING_DATA = {
         '예쁜 마음씨가 제일 아름다워!',
       ],
     },
+    eclipse: {
+      id: 'eclipse',
+      name: '이클립스핑',
+      title: '어둠의 티니핑',
+      unlockCost: 330,
+      colors: { body: '#e5d8ff', hair: '#2b1c47', cheek: '#b197fc', accent: '#ae3ec9' },
+      motif: '🔮',
+      quotes: [
+        '어둠 속에서도 내 왕관은 빛나지!',
+        '신비로운 마법의 시간을 보여줄까?',
+        '달빛 아래서 같이 춤춰보자!',
+      ],
+    },
+    sappun: {
+      id: 'sappun',
+      name: '사뿐핑',
+      title: '우아함의 티니핑',
+      unlockCost: 350,
+      colors: { body: '#ffe6f2', hair: '#74c0fc', cheek: '#faa2c1', accent: '#a5d8ff' },
+      motif: '🩰',
+      quotes: [
+        '사뿐사뿐~ 우아한 발레 스텝 어때?',
+        '가벼운 날갯짓처럼 기분 좋은 하루야!',
+        '반짝이는 무대 위를 사뿐히 날아올라!',
+      ],
+    },
   },
 
   snacks: [
