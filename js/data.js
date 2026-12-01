@@ -203,6 +203,18 @@ window.TEENIPING_DATA = {
     `;
   },
 
+  // 수면 시 캐릭터·단계별 안대 및 위치 미세 보정 테이블
+  sleepLayouts: {
+    default: { mask: { top: 46, left: 50, width: 48, rotate: 0 }, petY: -4, petScale: 0.98 },
+    hachu_1: { mask: { top: 41, left: 60.5, width: 49, rotate: -12 }, petY: -4, petScale: 0.98 },
+    hachu_2: { mask: { top: 48.5, left: 48.5, width: 49, rotate: -1 }, petY: -2, petScale: 1.0 },
+    hachu_3: { mask: { top: 43.5, left: 48.5, width: 49, rotate: 8 }, petY: -4, petScale: 1.0 },
+  },
+
+  getSleepLayout(petId, stage) {
+    return this.sleepLayouts[`${petId}_${stage}`] || this.sleepLayouts.default;
+  },
+
   // 커스텀 이미지(assets/images/<id>_<stage>.png) 우선 로드, 실패 시 SVG 플레이스홀더
   renderPetVisual(container, petId, stage) {
     const imgPath = `assets/images/${petId}_${stage}.png`;

@@ -89,7 +89,16 @@
 
         <!-- 캐릭터 인터랙션 영역 -->
         <div id="pet-touch-area" class="pet-touch-area" role="button" tabindex="0" aria-label="티니핑 쓰다듬기">
-          <div id="pet-avatar" class="pet-avatar idle"></div>
+          <div id="sleep-bed-back" class="sleep-bed-back hidden" aria-hidden="true">
+            <img src="assets/images/bed_back.png" alt="" />
+          </div>
+          <div id="pet-visual-wrap" class="pet-visual-wrap">
+            <div id="pet-avatar" class="pet-avatar idle"></div>
+            <img id="sleep-mask" class="sleep-mask hidden" src="assets/images/sleep_mask.png" alt="" />
+          </div>
+          <div id="sleep-bed-blanket" class="sleep-bed-blanket hidden" aria-hidden="true">
+            <img src="assets/images/bed_blanket.png" alt="" />
+          </div>
           <div id="sleep-overlay" class="sleep-overlay hidden">💤 쿨쿨...</div>
           <div id="sick-badge" class="sick-badge hidden">🤒 아파요!</div>
           <div id="poop-area" class="poop-area"></div>

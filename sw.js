@@ -1,4 +1,4 @@
-const CACHE_NAME = 'teeniping-pwa-v7';
+const CACHE_NAME = 'teeniping-pwa-v8';
 
 const PRECACHE_ASSETS = [
   './',
@@ -41,6 +41,9 @@ const PRECACHE_ASSETS = [
   './assets/images/sappun_1.png',
   './assets/images/sappun_2.png',
   './assets/images/sappun_3.png',
+  './assets/images/bed_back.png',
+  './assets/images/bed_blanket.png',
+  './assets/images/sleep_mask.png',
 ];
 
 self.addEventListener('install', (event) => {

@@ -182,3 +182,14 @@
 - **변경 파일**: `js/data.js`, `sw.js`, `assets/images/README.md`, `.agents/skills/teeniping-character-images/SKILL.md`, `assets/images/{eclipse,sappun}_{1,2,3}.png`, `.agents/progress.md`
 - **검증 결과**: 6개 PNG 모두 `read_file`로 확인, `node -c js/data.js sw.js` 통과
 - **최종 상태**: 완료
+
+## 2026-12-01 17:07
+- **요청 요약**: 재우기 시 침대에 누워 안대 쓰고 자는 그림 출력 (3D 공용 파츠 레이어 합성 + 하츄핑 개별 보정 테스트)
+- **수행 내용**:
+  - `image-generator`로 3D CGI 파스텔 침대+베개(`bed_back.png`), 이불(`bed_blanket.png`), 수면 안대(`sleep_mask.png`) 투명 PNG 생성
+  - `index.html`, `style.css`에 4겹 레이어(`bed_back` -> `pet-avatar` -> `sleep_mask` -> `bed_blanket`) 및 호흡 애니메이션 구현
+  - `js/data.js`에 `sleepLayouts`·`getSleepLayout` 추가 및 `hachu_1~3` 안대 좌표·각도 개별 보정
+  - `js/game.js`의 `render()`에서 수면 상태별 레이어 및 개별 좌표 적용, `sw.js` `teeniping-pwa-v8` 갱신
+- **변경 파일**: `index.html`, `style.css`, `js/data.js`, `js/game.js`, `sw.js`, `assets/images/{bed_back,bed_blanket,sleep_mask}.png`, `.agents/progress.md`
+- **검증 결과**: `hachu_sleep_preview.png` 시각 합성 검증 완료, `node -c js/data.js js/game.js sw.js` 통과, `SLEEP_LAYERS_TEST_PASSED` 통과
+- **최종 상태**: 완료

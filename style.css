@@ -278,6 +278,42 @@ body {
   cursor: pointer;
   z-index: 3;
   margin-top: 22px;
+  transition: width 0.25s ease, height 0.25s ease, margin-top 0.25s ease;
+}
+
+.pet-touch-area.is-sleeping {
+  width: 240px;
+  height: 215px;
+  margin-top: 18px;
+}
+
+.sleep-bed-back {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.sleep-bed-back img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pet-visual-wrap {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  z-index: 2;
+  transition: transform 0.25s ease;
+}
+
+.pet-touch-area.is-sleeping .pet-visual-wrap {
+  transform: translateY(var(--sleep-pet-y, -4px)) scale(var(--sleep-pet-scale, 0.96));
+  animation: sleepBreathe 3.2s ease-in-out infinite;
 }
 
 .pet-avatar {
@@ -305,8 +341,34 @@ body {
 }
 
 .pet-avatar.sleeping {
-  opacity: 0.8;
-  transform: scale(0.95) translateY(8px);
+  opacity: 1;
+  transform: none;
+}
+
+.sleep-mask {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  transform-origin: center center;
+  filter: drop-shadow(0 3px 5px rgba(80, 40, 90, 0.28));
+}
+
+.sleep-bed-blanket {
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%);
+  width: 196px;
+  z-index: 4;
+  pointer-events: none;
+  animation: blanketBreathe 3.2s ease-in-out infinite;
+}
+
+.sleep-bed-blanket img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 -3px 8px rgba(80, 40, 90, 0.16));
 }
 
 .sleep-overlay,
@@ -320,6 +382,7 @@ body {
   border-radius: 999px;
   font-size: 0.78rem;
   border: 1.5px solid var(--border-soft);
+  z-index: 6;
 }
 
 .poop-area {
@@ -334,9 +397,9 @@ body {
 .night-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(22, 18, 52, 0.52);
+  background: rgba(22, 18, 52, 0.30);
   pointer-events: none;
-  z-index: 2;
+  z-index: 5;
 }
 
 .fx-layer {
@@ -786,6 +849,16 @@ body {
 @keyframes floatBob {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-7px); }
+}
+
+@keyframes sleepBreathe {
+  0%, 100% { transform: translateY(var(--sleep-pet-y, -4px)) scale(var(--sleep-pet-scale, 0.96)); }
+  50% { transform: translateY(calc(var(--sleep-pet-y, -4px) - 2px)) scale(var(--sleep-pet-scale, 0.96)); }
+}
+
+@keyframes blanketBreathe {
+  0%, 100% { transform: translateX(-50%) translateY(0px); }
+  50% { transform: translateX(-50%) translateY(-2px); }
 }
 
 @keyframes happyJump {

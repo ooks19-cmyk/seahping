@@ -58,7 +58,11 @@
     statusPill: document.getElementById('status-pill'),
     speechBubble: document.getElementById('speech-bubble'),
     petTouchArea: document.getElementById('pet-touch-area'),
+    sleepBedBack: document.getElementById('sleep-bed-back'),
+    petVisualWrap: document.getElementById('pet-visual-wrap'),
     petAvatar: document.getElementById('pet-avatar'),
+    sleepMask: document.getElementById('sleep-mask'),
+    sleepBedBlanket: document.getElementById('sleep-bed-blanket'),
     sleepOverlay: document.getElementById('sleep-overlay'),
     sickBadge: document.getElementById('sick-badge'),
     poopArea: document.getElementById('poop-area'),
@@ -246,11 +250,28 @@
       lastRenderedVisualKey = visualKey;
     }
 
+    el.petTouchArea.classList.toggle('is-sleeping', state.isSleeping);
+    el.sleepBedBack.classList.toggle('hidden', !state.isSleeping);
+    el.sleepBedBlanket.classList.toggle('hidden', !state.isSleeping);
+    el.sleepMask.classList.toggle('hidden', !state.isSleeping);
+    if (state.isSleeping) {
+      const layout = DATA.getSleepLayout(state.activePetId, stage);
+      el.petVisualWrap.style.setProperty('--sleep-pet-y', `${layout.petY}px`);
+      el.petVisualWrap.style.setProperty('--sleep-pet-scale', String(layout.petScale ?? 0.96));
+      el.sleepMask.style.top = `${layout.mask.top}%`;
+      el.sleepMask.style.left = `${layout.mask.left}%`;
+      el.sleepMask.style.width = `${layout.mask.width}%`;
+      el.sleepMask.style.transform = `translate(-50%, -50%) rotate(${layout.mask.rotate}deg)`;
+    } else {
+      el.petVisualWrap.style.removeProperty('--sleep-pet-y');
+      el.petVisualWrap.style.removeProperty('--sleep-pet-scale');
+    }
+
     el.petAvatar.classList.toggle('sleeping', state.isSleeping);
     el.petAvatar.classList.toggle('idle', !state.isSleeping);
     el.sleepOverlay.classList.toggle('hidden', !state.isSleeping);
     el.nightOverlay.classList.toggle('hidden', !state.isSleeping);
-    el.sickBadge.classList.toggle('hidden', !state.isSick);
+    el.sickBadge.classList.toggle('hidden', !state.isSleeping && state.isSick ? false : !state.isSick);
     el.sleepBtnLabel.textContent = state.isSleeping ? '깨우기' : '재우기';
 
     // 응아 표시
