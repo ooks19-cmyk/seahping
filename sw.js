@@ -1,4 +1,4 @@
-const CACHE_NAME = 'teeniping-pwa-v8';
+const CACHE_NAME = 'teeniping-pwa-v9';
 
 const PRECACHE_ASSETS = [
   './',

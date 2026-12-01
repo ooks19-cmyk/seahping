@@ -193,3 +193,13 @@
 - **변경 파일**: `index.html`, `style.css`, `js/data.js`, `js/game.js`, `sw.js`, `assets/images/{bed_back,bed_blanket,sleep_mask}.png`, `.agents/progress.md`
 - **검증 결과**: `hachu_sleep_preview.png` 시각 합성 검증 완료, `node -c js/data.js js/game.js sw.js` 통과, `SLEEP_LAYERS_TEST_PASSED` 통과
 - **최종 상태**: 완료
+
+## 2026-12-01 17:17
+- **요청 요약**: 나머지 티니핑 9종(방글·믿어·차차·라라·트러·뽀니·아름·이클립스·사뿐) 모두에 수면 안대·침대 개별 보정 적용
+- **수행 내용**:
+  - `js/data.js`의 `sleepLayouts`에 9종 × 3단계(27개) 개별 좌표(`top`, `left`, `width`, `rotate`, `petY`, `petScale`) 추가
+  - 3그룹 9패널 합성 프리뷰(`sleep_preview_1~3.png`)로 27장 전체 육안 검수 및 미세 튜닝(`chacha_3`, `tru_1~3`, `bboni_1~3`, `eclipse_1~3`, `sappun_1/3` 등) 완료
+  - `sw.js` 캐시 버전을 `teeniping-pwa-v9`로 업데이트
+- **변경 파일**: `js/data.js`, `sw.js`, `.agents/progress.md`
+- **검증 결과**: `node -c js/data.js js/game.js sw.js` 통과, `ALL_30_SLEEP_LAYOUTS_TEST_PASSED` (10종×3단계 30개 전수 검증) 통과
+- **최종 상태**: 완료
