@@ -138,6 +138,19 @@ window.TEENIPING_DATA = {
         '반짝이는 무대 위를 사뿐히 날아올라!',
       ],
     },
+    manna: {
+      id: 'manna',
+      name: '맛나핑',
+      title: '요리의 티니핑',
+      unlockCost: 380,
+      colors: { body: '#ffd8be', hair: '#fa5252', cheek: '#ff8787', accent: '#82c91e' },
+      motif: '🍳',
+      quotes: [
+        '맛나맛나~ 맛있는 요리 만들어 줄게!',
+        '달콤한 간식 시간은 언제나 최고야!',
+        '신선한 재료로 정성껏 요리할래!',
+      ],
+    },
   },
 
   snacks: [
@@ -236,6 +249,9 @@ window.TEENIPING_DATA = {
     sappun_1: { mask: { top: 47, left: 33, width: 49, rotate: 4 }, petY: -5, petScale: 0.98 },
     sappun_2: { mask: { top: 47, left: 50, width: 48, rotate: 0 }, petY: -4, petScale: 1.0 },
     sappun_3: { mask: { top: 48, left: 33.5, width: 50, rotate: 16 }, petY: -5, petScale: 1.0 },
+    manna_1: { mask: { top: 51.5, left: 53.5, width: 50, rotate: -13 }, petY: -5, petScale: 0.98 },
+    manna_2: { mask: { top: 53.5, left: 50, width: 50, rotate: 0 }, petY: -5, petScale: 1.0 },
+    manna_3: { mask: { top: 52.5, left: 56, width: 51, rotate: -10 }, petY: -5, petScale: 1.0 },
   },
 
   getSleepLayout(petId, stage) {

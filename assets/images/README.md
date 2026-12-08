@@ -16,5 +16,6 @@
 | 아름핑 | `areum_1.png` | `areum_2.png` | `areum_3.png` |
 | 이클립스핑 | `eclipse_1.png` | `eclipse_2.png` | `eclipse_3.png` |
 | 사뿐핑 | `sappun_1.png` | `sappun_2.png` | `sappun_3.png` |
+| 맛나핑 | `manna_1.png` | `manna_2.png` | `manna_3.png` |
 
 > 파일이 없는 단계는 자동으로 내장된 파스텔 SVG 캐릭터로 표시되므로, 원하는 캐릭터나 단계만 골라서 넣으셔도 됩니다!

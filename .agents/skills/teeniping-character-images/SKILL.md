@@ -26,6 +26,7 @@ description: >-
 | 아름핑 | `areum` | `areum_1.png` | `areum_2.png` | `areum_3.png` |
 | 이클립스핑 | `eclipse` | `eclipse_1.png` | `eclipse_2.png` | `eclipse_3.png` |
 | 사뿐핑 | `sappun` | `sappun_1.png` | `sappun_2.png` | `sappun_3.png` |
+| 맛나핑 | `manna` | `manna_1.png` | `manna_2.png` | `manna_3.png` |
 
 > 새 캐릭터가 추가된 경우 `js/data.js`의 `TEENIPING_DATA.pets` 키를 확인합니다.
 

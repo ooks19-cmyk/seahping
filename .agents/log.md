@@ -203,3 +203,13 @@
 - **변경 파일**: `js/data.js`, `sw.js`, `.agents/progress.md`
 - **검증 결과**: `node -c js/data.js js/game.js sw.js` 통과, `ALL_30_SLEEP_LAYOUTS_TEST_PASSED` (10종×3단계 30개 전수 검증) 통과
 - **최종 상태**: 완료
+
+## 2026-12-08 20:23
+- **요청 요약**: 맛나핑 추가 (게임 데이터, 1~3단계 이미지 생성, 수면 안대 보정)
+- **수행 내용**:
+  - `teeniping-character-images` 스킬 절차에 따라 `image-generator`로 아기/꼬마 맛나핑을 생성하고 하얀 셰프 모자 보존 임계값(`min_c > 244`)으로 재처리, `download/맛나핑.webp`와 함께 `manna_1~3.png` (600×600 RGBA PNG) 저장
+  - `js/data.js`에 맛나핑(`manna`, 💎380) 캐릭터 및 `manna_1~3` 수면 안대 개별 보정 추가
+  - `sw.js` 중복 `CACHE_NAME` 정리(`teeniping-pwa-v10`) 및 `manna_1~3.png` 프리캐시 추가, `assets/images/README.md`·`SKILL.md` 업데이트
+- **변경 파일**: `js/data.js`, `sw.js`, `assets/images/README.md`, `.agents/skills/teeniping-character-images/SKILL.md`, `assets/images/manna_{1,2,3}.png`, `.agents/progress.md`
+- **검증 결과**: `manna_1~3.png`·`manna_sleep_preview.png` 시각 검증, `node -c js/data.js js/game.js sw.js` 통과, `ALL_33_SLEEP_LAYOUTS_TEST_PASSED` (11종×3단계 33개 전수 검증) 통과
+- **최종 상태**: 완료
